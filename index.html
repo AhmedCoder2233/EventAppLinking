@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Opening Event...</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+    .box {
+      max-width: 400px;
+    }
+    h2 {
+      color: #6A49FA;
+      margin-bottom: 10px;
+    }
+    p {
+      color: #555;
+      font-size: 14px;
+    }
+    .btn {
+      margin-top: 20px;
+      display: inline-block;
+      padding: 12px 20px;
+      background: #6A49FA;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Opening Event...</h2>
+  <p>If nothing happens, tap below</p>
+  <a id="manualOpen" class="btn" href="#">Open in App</a>
+</div>
+
+<script>
+  // Extract event id from URL
+  // Example: https://yourvercel.app/event/123
+  const pathParts = window.location.pathname.split("/");
+  const eventId = pathParts[pathParts.length - 1];
+
+  const appLink = "eventsapp://event/" + eventId;
+  const playStore =
+    "https://play.google.com/store/apps/details?id=com.eventplanner.app";
+
+  // Manual button link
+  document.getElementById("manualOpen").href = appLink;
+
+  // Try opening app
+  window.location.href = appLink;
+
+  // Fallback to Play Store after 1.5 sec
+  setTimeout(function () {
+    window.location.href = playStore;
+  }, 1500);
+</script>
+
+</body>
+</html>
